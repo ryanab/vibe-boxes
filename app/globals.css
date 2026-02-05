@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: #1e293b;
+  --bg-elevated: #334155;
+
+  /* Text */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-accent: #fbbf24;
+
+  /* Accents */
+  --accent-gold: #fbbf24;
+  --accent-emerald: #10b981;
+  --accent-red: #ef4444;
+  --accent-blue: #3b82f6;
+
+  /* Grid Colors */
+  --grid-home: #16a34a;
+  --grid-away: #2563eb;
+  --grid-cell: #1e293b;
+  --grid-cell-filled: #334155;
+  --grid-border: #475569;
+
+  /* Legacy mappings */
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-outfit), sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-outfit), sans-serif;
+}
+
+/* Button base styles */
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+}
+
+.btn:hover {
+  @apply transform -translate-y-0.5;
+}
+
+.btn-gold {
+  @apply bg-amber-500 text-slate-900 hover:bg-amber-400;
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.5);
+}
+
+.btn-blue {
+  @apply bg-blue-600 text-white hover:bg-blue-500;
+}
+
+.btn-emerald {
+  @apply bg-emerald-600 text-white hover:bg-emerald-500;
+}
+
+.btn-red {
+  @apply bg-red-600 text-white hover:bg-red-500;
+}
+
+.btn-secondary {
+  @apply bg-slate-700 text-slate-200 hover:bg-slate-600;
+}
+
+/* Card styles */
+.card {
+  @apply bg-slate-800 rounded-xl border border-slate-700;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card-glow {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 40px rgba(251, 191, 36, 0.1);
+}
+
+/* Input styles */
+.input-dark {
+  @apply w-full px-4 py-2.5 bg-slate-900 border border-slate-600 rounded-lg text-slate-100 placeholder-slate-500;
+  @apply focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent;
+  @apply transition-all duration-200;
+}
+
+.input-dark:focus {
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.2);
+}
+
+/* Text glow effect */
+.text-glow {
+  text-shadow: 0 0 30px rgba(251, 191, 36, 0.5);
+}
+
+/* Smooth animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.2s ease-out;
+}
+
+/* Progress bar */
+.progress-bar {
+  @apply h-2 bg-slate-700 rounded-full overflow-hidden;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-gradient-to-r from-amber-500 to-amber-400 rounded-full;
+  transition: width 0.3s ease-out;
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-elevated);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
 }
